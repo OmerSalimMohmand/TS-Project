@@ -1,4 +1,4 @@
-import type { IError } from "@/types/IError";
+import type { IError } from "../types/IError";
 import type { Product } from "../domain/Product";
 import type { IProductRepository } from "../repositories/contracts/IProductRepository";
 import {

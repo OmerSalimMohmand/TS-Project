@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.ProductValidator = void 0;
-const Result_1 = require("@/types/Result");
+const Result_1 = require("../../types/Result");
 class ProductValidator {
     static validateCreate(product) {
         const nameError = this.validateName(product.name);

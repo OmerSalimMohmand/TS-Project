@@ -1,7 +1,7 @@
 "use strict";
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.OrderValidator = void 0;
-const Result_1 = require("@/types/Result");
+const Result_1 = require("../../types/Result");
 class OrderValidator {
     static validateCreate(order) {
         if (order.items.length === 0) {

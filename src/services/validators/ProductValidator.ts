@@ -1,10 +1,10 @@
-import type { Product } from "@/domain/Product";
-import type { IError } from "@/types/IError";
+import type { Product } from "../../domain/Product";
+import type { IError } from "../../types/IError";
 import {
   createSuccessResult,
   createErrorResult,
   type Result,
-} from "@/types/Result";
+} from "../../types/Result";
 
 export class ProductValidator {
   public static validateCreate(product: Product): Result<Product> {

@@ -1,10 +1,10 @@
-import type { Order } from "@/domain/Order";
-import type { IError } from "@/types/IError";
+import type { Order } from "../../domain/Order";
+import type { IError } from "../../types/IError";
 import {
   createErrorResult,
   createSuccessResult,
   type Result,
-} from "@/types/Result";
+} from "../../types/Result";
 
 export class OrderValidator {
   public static validateCreate(order: Order): Result<Order> {
