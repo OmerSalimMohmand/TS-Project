@@ -1,5 +1,5 @@
-import type { Product } from "../../domain/Product";
-import type { IError } from "../../types/IError";
+import type { Product } from "@/domain/Product";
+import type { IError } from "@/types/IError";
 import {
   createSuccessResult,
   createErrorResult,

@@ -1,9 +1,9 @@
-import type { Customer } from "../../domain/Customer";
-import type { IError } from "../../types/IError";
+import type { Customer } from "@/domain/Customer";
+import type { IError } from "@/types/IError";
+import type { Result } from "@/types/Result";
 import {
   createErrorResult,
   createSuccessResult,
-  type Result,
 } from "../../types/Result";
 
 export class CustomerValidator {
