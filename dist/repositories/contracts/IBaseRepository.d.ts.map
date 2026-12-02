@@ -1,0 +1,1 @@
+{"version":3,"file":"IBaseRepository.d.ts","sourceRoot":"","sources":["../../../src/repositories/contracts/IBaseRepository.ts"],"names":[],"mappings":"AAAA,MAAM,WAAW,eAAe,CAAC,CAAC;IAChC,MAAM,CAAC,MAAM,EAAE,CAAC,GAAG,CAAC,CAAC;IACrB,QAAQ,CAAC,EAAE,EAAE,MAAM,GAAG,CAAC,GAAG,SAAS,CAAC;IACpC,OAAO,IAAI,CAAC,EAAE,CAAC;CAChB"}

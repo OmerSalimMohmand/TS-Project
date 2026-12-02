@@ -1,7 +1,7 @@
 import type { Entity } from "@/domain/Entity";
-import type { IRepository } from "./contracts/IRepository";
+import type { IBaseRepository } from "./contracts/IBaseRepository";
 
-export class BaseRepository<T extends Entity> implements IRepository<T> {
+export class BaseRepository<T extends Entity> implements IBaseRepository<T> {
   protected entities: T[] = [];
   public create(entity: T): T {
     const newEntity = { ...entity };

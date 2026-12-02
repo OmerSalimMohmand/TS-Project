@@ -1,5 +1,5 @@
 import type { Order } from "@/domain/Order";
-import type { IRepository } from "./IRepository";
-export interface IOrderRepository extends IRepository<Order> {
+import type { IBaseRepository } from "./IBaseRepository";
+export interface IOrderRepository extends IBaseRepository<Order> {
 }
 //# sourceMappingURL=IOrderRepository.d.ts.map

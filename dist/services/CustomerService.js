@@ -2,26 +2,16 @@
 Object.defineProperty(exports, "__esModule", { value: true });
 exports.CustomerService = void 0;
 const Result_1 = require("../types/Result");
+const CustomerValidator_1 = require("./validators/CustomerValidator");
 class CustomerService {
     repository;
     constructor(repository) {
         this.repository = repository;
     }
     addCustomer(customer) {
-        if (customer.name.trim().length === 0) {
-            const error = {
-                code: "INVALID_DATA",
-                message: `Customer name cannot be empty or whitespace`,
-            };
-            return (0, Result_1.createErrorResult)(error);
-        }
-        if (customer.email.trim().length === 0) {
-            const error = {
-                code: "INVALID_DATA",
-                message: `Customer email cannot be empty or whitespace`,
-            };
-            return (0, Result_1.createErrorResult)(error);
-        }
+        const validationResponse = CustomerValidator_1.CustomerValidator.validateCreate(customer);
+        if (!validationResponse.success)
+            return validationResponse;
         const newCustomer = this.repository.create(customer);
         return (0, Result_1.createSuccessResult)(newCustomer);
     }

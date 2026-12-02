@@ -4,7 +4,7 @@ exports.createApplication = createApplication;
 exports.startApplication = startApplication;
 const OrderRepository_1 = require("../repositories/OrderRepository");
 const OrderService_1 = require("../services/OrderService");
-const OrderController_1 = require("../controlers/OrderController");
+const OrderController_1 = require("../controllers/OrderController");
 const ExceptionHandler_1 = require("./ExceptionHandler");
 const ProductRepository_1 = require("../repositories/ProductRepository");
 function createApplication() {
@@ -13,8 +13,8 @@ function createApplication() {
     const orderService = new OrderService_1.OrderService(orderRepository, productRepository);
     const orderController = new OrderController_1.OrderController(orderService);
     return {
-        productRepository,
         orderController,
+        productRepository,
     };
 }
 function startApplication(app, data) {

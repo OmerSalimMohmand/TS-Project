@@ -11,12 +11,11 @@ class OrderService {
         this.productRepository = productRepository;
     }
     createOrder(order) {
-        const validationResult = (0, OrderValidator_1.validateOrder)(order);
+        const validationResult = OrderValidator_1.OrderValidator.validateCreate(order);
         if (!validationResult.success)
             return validationResult;
-        const validatedOrder = validationResult.data;
         const requestedTotals = new Map();
-        for (const item of validatedOrder.items) {
+        for (const item of order.items) {
             const product = this.productRepository.findById(item.productId);
             if (!product) {
                 const error = {
@@ -70,7 +69,7 @@ class OrderService {
                 }
             }
             if (!stockUpdateError) {
-                createdOrder = this.orderRepository.create(validatedOrder);
+                createdOrder = this.orderRepository.create(order);
             }
         }
         catch (ex) {
@@ -90,7 +89,9 @@ class OrderService {
                     message: `${stockUpdateError.message} Rollback failed; inventory needs reconciliation.`,
                     details: {
                         original_error_code: stockUpdateError.code,
-                        original_error_details: stockUpdateError.details,
+                        ...(stockUpdateError.details !== undefined && {
+                            original_error_details: stockUpdateError.details,
+                        }),
                     },
                 };
                 return (0, Result_1.createErrorResult)(stockRollbackError);

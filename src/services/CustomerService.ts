@@ -1,4 +1,4 @@
-import { IError } from "@/types/IError";
+import type { IError } from "@/types/IError";
 import type { Customer } from "../domain/Customer";
 import type { ICustomerRepository } from "../repositories/contracts/ICustomerRepository";
 import {
@@ -6,26 +6,14 @@ import {
   createSuccessResult,
   type Result,
 } from "../types/Result";
+import { CustomerValidator } from "./validators/CustomerValidator";
 
 export class CustomerService {
   constructor(private repository: ICustomerRepository) {}
 
   public addCustomer(customer: Customer): Result<Customer> {
-    if (customer.name.trim().length === 0) {
-      const error: IError = {
-        code: "INVALID_DATA",
-        message: `Customer name cannot be empty or whitespace`,
-      };
-      return createErrorResult(error);
-    }
-
-    if (customer.email.trim().length === 0) {
-      const error: IError = {
-        code: "INVALID_DATA",
-        message: `Customer email cannot be empty or whitespace`,
-      };
-      return createErrorResult(error);
-    }
+    const validationResponse = CustomerValidator.validateCreate(customer);
+    if (!validationResponse.success) return validationResponse;
 
     const newCustomer = this.repository.create(customer);
     return createSuccessResult(newCustomer);

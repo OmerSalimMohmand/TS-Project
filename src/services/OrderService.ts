@@ -2,9 +2,9 @@ import type { Order } from "../domain/Order";
 import type { IOrderRepository } from "../repositories/contracts/IOrderRepository";
 import type { IProductRepository } from "../repositories/contracts/IProductRepository";
 import { createSuccessResult, createErrorResult } from "../types/Result";
-import { validateOrder } from "./validators/OrderValidator";
 import type { IError } from "../types/IError";
 import type { Result } from "../types/Result";
+import { OrderValidator } from "./validators/OrderValidator";
 
 export class OrderService {
   constructor(
@@ -14,14 +14,12 @@ export class OrderService {
 
   createOrder(order: Order): Result<Order> {
     //---order validation
-    const validationResult = validateOrder(order);
+    const validationResult = OrderValidator.validateCreate(order);
     if (!validationResult.success) return validationResult;
-
-    const validatedOrder = validationResult.data;
 
     //---confirming order-items existance and quantity
     const requestedTotals = new Map<number, number>();
-    for (const item of validatedOrder.items) {
+    for (const item of order.items) {
       const product = this.productRepository.findById(item.productId);
       if (!product) {
         const error: IError = {
@@ -87,7 +85,7 @@ export class OrderService {
       }
 
       if (!stockUpdateError) {
-        createdOrder = this.orderRepository.create(validatedOrder);
+        createdOrder = this.orderRepository.create(order);
       }
     } catch (ex: unknown) {
       stockUpdateEx = ex as Error;
@@ -106,7 +104,10 @@ export class OrderService {
           message: `${stockUpdateError.message} Rollback failed; inventory needs reconciliation.`,
           details: {
             original_error_code: stockUpdateError.code,
-            original_error_details: stockUpdateError.details,
+            //conditional object property pattern:
+            ...(stockUpdateError.details !== undefined && {
+              original_error_details: stockUpdateError.details,
+            }),
           },
         };
         return createErrorResult(stockRollbackError);

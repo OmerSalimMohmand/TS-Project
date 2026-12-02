@@ -9,7 +9,7 @@ export type ErrorCode =
 type ErrorDetailsValue =
   | number
   | string
-  | unknown //***
+  // | unknown //***
   | { [key: string]: ErrorDetailsValue }; // { [key: string]: ErrorDetailsValue } type in here is what matches with previous error-detail's type which is Record<string, ErrorDetailsValue>
 
 export interface IError {

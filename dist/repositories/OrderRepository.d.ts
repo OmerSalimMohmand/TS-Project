@@ -5,5 +5,6 @@ export declare class OrderRepository implements IOrderRepository {
     create(order: Order): Order;
     findById(id: number): Order | undefined;
     findAll(): Order[];
+    private cloneOrder;
 }
 //# sourceMappingURL=OrderRepository.d.ts.map

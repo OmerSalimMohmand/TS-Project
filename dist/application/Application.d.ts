@@ -1,7 +1,7 @@
 import type { HttpResponse } from "../types/HttpResponse";
 import type { Order } from "../domain/Order";
-import { OrderController } from "../controlers/OrderController";
-import { IProductRepository } from "../repositories/contracts/IProductRepository";
+import { OrderController } from "../controllers/OrderController";
+import type { IProductRepository } from "../repositories/contracts/IProductRepository";
 interface Application {
     orderController: OrderController;
     productRepository: IProductRepository;

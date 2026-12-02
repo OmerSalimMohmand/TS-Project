@@ -14,9 +14,8 @@ export class ProductService {
   public addProduct(product: Product): Result<Product> {
     const validationResult = ProductValidator.validateCreate(product);
     if (!validationResult.success) return validationResult;
-    const validatedProduct = validationResult.data;
 
-    const newProduct = this.repository.create(validatedProduct);
+    const newProduct = this.repository.create(product);
     return createSuccessResult(newProduct);
   }
 
@@ -24,13 +23,13 @@ export class ProductService {
     id: number,
     changes: Partial<Omit<Product, "id">>,
   ): Result<Product> {
-
-
+    const validationResult = ProductValidator.validateUpdate(changes);
+    if (!validationResult.success) return validationResult;
     const updatedProduct = this.repository.update(id, changes);
     if (!updatedProduct) {
       const error: IError = {
         code: "NOT_FOUND",
-        message: `Unable to find any product with the id ${id}`,
+        message: `Unable to find a product with the id ${id} during the update`,
       };
       return createErrorResult(error);
     }

@@ -1,6 +1,6 @@
 import type { Product } from "@/domain/Product";
-import type { IRepository } from "./IRepository";
+import type { IBaseRepository } from "./IBaseRepository";
 import type { IUpdatableRepository } from "./IUpdatableRepository";
 
 export interface IProductRepository
-  extends IRepository<Product>, IUpdatableRepository<Product> {}
+  extends IBaseRepository<Product>, IUpdatableRepository<Product> {}

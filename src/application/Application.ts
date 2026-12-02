@@ -2,13 +2,13 @@ import type { HttpResponse } from "../types/HttpResponse";
 import type { Order } from "../domain/Order";
 import { OrderRepository } from "../repositories/OrderRepository";
 import { OrderService } from "../services/OrderService";
-import { OrderController } from "../controlers/OrderController";
+import { OrderController } from "../controllers/OrderController";
 import { executeSafely } from "./ExceptionHandler";
 import { ProductRepository } from "../repositories/ProductRepository";
-import { IProductRepository } from "../repositories/contracts/IProductRepository";
+import type { IProductRepository } from "../repositories/contracts/IProductRepository";
 
 //Application Layer
-//We only implement application layer safe execution on Order for this project, not for the Product and Customer
+//This project is scoped to implement application layer safe execution only for the Order, not for the Product and Customer
 interface Application {
   orderController: OrderController;
   productRepository: IProductRepository;
@@ -22,8 +22,8 @@ export function createApplication(): Application {
   const orderController = new OrderController(orderService);
 
   return {
-    productRepository,
     orderController,
+    productRepository,
   };
 }
 export function startApplication(

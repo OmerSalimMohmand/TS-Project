@@ -1,4 +1,4 @@
 import type { Customer } from "@/domain/Customer";
-import type { IRepository } from "./IRepository";
+import type { IBaseRepository } from "./IBaseRepository";
 
-export interface ICustomerRepository extends IRepository<Customer> {}
+export interface ICustomerRepository extends IBaseRepository<Customer> {}
